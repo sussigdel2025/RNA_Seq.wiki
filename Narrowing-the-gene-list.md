@@ -62,9 +62,19 @@ annotation_unique <- annotation %>%
   summarise(
     Pfam = paste(unique(Pfam), collapse = "; "),
     Panther = paste(unique(Panther), collapse = "; "),
+    KOG = paste(unique(KOG), collapse = "; "),
+    KO = paste(unique(KO), collapse = "; "),
     GO = paste(unique(GO), collapse = "; "),
+    
     Best.hit.arabi.name = paste(unique(Best.hit.arabi.name), collapse = "; "),
     Best.hit.arabi.defline = paste(unique(Best.hit.arabi.defline), collapse = "; "),
+    
+    Best.hit.clamy.name = paste(unique(Best.hit.clamy.name), collapse = "; "),
+    Best.hit.clamy.defline = paste(unique(Best.hit.clamy.defline), collapse = "; "),
+    
+    Best.hit.rice.name = paste(unique(Best.hit.rice.name), collapse = "; "),
+    Best.hit.rice.defline = paste(unique(Best.hit.rice.defline), collapse = "; "),
+    
     .groups = "drop"
   )
 
