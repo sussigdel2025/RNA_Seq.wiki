@@ -87,3 +87,29 @@ write_xlsx(final_annotated,
 
 
 ```
+
+
+
+started with two gene lists obtained from my analysis (Sus) and Sami’s analysis (Sami).
+
+Because some genes appeared multiple times due to transcript isoforms (e.g., .1, .2), I first removed the isoform suffixes so that all transcripts belonging to the same gene were treated as a single gene.
+
+I then generated unique gene lists for Sus and Sami separately.
+
+Using these lists, I compared the two datasets and identified the intersection of genes present in both analyses.
+
+From this comparison, there were 7,148 genes in the Sus dataset, 289 genes in the Sami dataset, and 74 genes shared between both datasets.
+
+I filtered the dataset to retain only the 74 shared genes.
+
+Since some genes appeared multiple times due to different comparisons, I collapsed duplicates so each gene appears once and combined all comparisons in which the gene appeared.
+
+I summarized the DESeq2 statistics for each gene (baseMean, log2FoldChange, p-value, and adjusted p-value).
+
+To understand the biological functions of these genes, I integrated functional annotation from the Switchgrass genome annotation file (Pvirgatum v5.1).
+
+This annotation includes information such as Pfam domains, Panther classification, Gene Ontology (GO) terms, and the best Arabidopsis homologs.
+
+The annotation file contains multiple transcripts per gene, so I first collapsed it to one annotation entry per gene before merging it with the 74 shared genes.
+
+The final result is a table of 74 genes present in both analyses with their differential expression statistics and functional annotations, which I exported as an Excel file for further interpretation.
